@@ -1,4 +1,4 @@
-# Bash Script - Install Java
+# EXERCISE 2: Bash Script - Install Java
 
 Write a bash script using Vim editor that installs the latest java version and
 checks whether java was installed successfully by executing a java -version
