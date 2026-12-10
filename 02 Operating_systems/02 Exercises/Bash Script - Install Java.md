@@ -68,3 +68,29 @@ install_java () {
 install_java  
 
 ```
+
+Execute the command it will ask you to introduce your password when needed.
+
+To get the specific Java version you will need: `java -version`, this output
+all the content in the terminal.
+Java by default send its output to the `STD 2 or Standard Error` so we need to
+use `2>&1` that is a way to tell the terminal that sent diver the output to
+the `STD 1 or Standard Output`
+
+The script very either Java is installed. If it is not installed, try to install
+it, updating the package manager packages. At this point it will ask to introduce
+your `sudo` password. I will install Java LTS and will prompt the proper messages.
+After the installation it will checks again if Java was installed.
+
+If the scrip find a Java version installed it will checks if it is an old version
+lesser than 11, and it will ask the user if want to install the LTS version as
+it has found the old one.
+
+If the version installed is grater than 11 it will tell the user the specific
+version that is installed.
+
+The scrip will compare the version using `awk` command to obtain just the first
+digit of the version number. For that `VERSION=$(java -version 2>&1 | head -1 | awk -F'"' '{print $2}')`
+save the version (E.g 11.0.1r and then `MAJOR=$(echo "$VERSION" | awk -F'.' '{print $1}')`
+Save just 11. And this is the number used to compare it with the installed
+version if it is found.
